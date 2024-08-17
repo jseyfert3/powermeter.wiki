@@ -5,4 +5,22 @@ The powermeter code used BLEgap. This did not work. Changelog for the Adafruit n
   - Gap.requestPairing() is replaced by Bluefruit.requestPairing(), conn_handle parameter is also added
   - Most of other functions of BLEGap are replaced by BLEConnection's one
 ```
-Additionally, BLEPeriph, BLEConnection were added
+Additionally, BLEPeriph, BLEConnection were added.
+
+I removed the `Bluefruit.Gap.getPeerName(connHandle, centralName, sizeof(centralName))', 'Bluefruit.getName(centralName, saizeof(centralName))' and that seemed to work.
+
+Also I had to change:
+```
+  // Set the connect/disconnect callback handlers
+  Bluefruit.setConnectCallback(connectCallback);
+  Bluefruit.setDisconnectCallback(disconnectCallback);
+```
+to
+```
+  // Set the connect/disconnect callback handlers
+  Bluefruit.Periph.setConnectCallback(connectCallback);
+  Bluefruit.Periph.setDisconnectCallback(disconnectCallback);
+```
+And finally removed the function cccdCallback() and associated call.
+
+We will see if these changes allow the power meter to work as it should or not once we get the gyro and strain gauges hooked up.
