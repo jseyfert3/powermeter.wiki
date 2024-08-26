@@ -13,3 +13,11 @@ From my prior projects, one thing I learned to do was to power external breakout
 Depending on how long the gryo takes to initialize, the power-on time every 15 seconds can be incredibly quick, so the average power draw is reduced by a very large margin.
 
 It's also quite likely that a GPIO pin can be used as a wake-up interrupt capable pin, allowing the device to sleep, but be woken up with a button press, rather than a check for gyro motion.
+
+### Power Measurements
+Aug 26th:
+Connected the power meter, still without strain gauges, to my Current Ranger. Power draw from built-in screen appeared to be around 8 mA, dropping as low as 7.7 with occasional brief spikes to ~13 mA. But generally seemed to be around 8.1-8.8 mA.
+
+Ugh. CurrentRanger docs recommended not using OLED with serial USB data, because it would change sample rate. However, I found a different issue. The Current Viewer app shows ~8 mA when the OLED is connected, and about ~4.2 when it's not! It's unclear right now why this is. I have to find my multimeter and verify the actual voltage output from the CurrentRanger.
+
+Got my Fluke 115 connected, it showed a draw of 9.1-9.2 mA, regardless of what the Current Viewer app said, so there's some bug causing the USB Serial data to change scale depending on if the OLED screen is connected or not.
